@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إدارة لعبة زينة 2027</title>
+<style>
+:root{--bg:#0b1d4a;--card:#fff8e7;--ink:#3a2a1a;--mut:#7a6a58;color-scheme:dark light}
+@media (prefers-color-scheme:dark){:root{--card:#2a2236;--ink:#f5e9d0;--mut:#b9a98f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:100vh}
+.w{max-width:760px;margin:0 auto}
+h1{font-size:1.2rem;margin:4px 0 12px}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.85rem;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1.5px solid #d4a017;font-size:1rem;background:#fff;color:#222}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button{background:#ffd34d;border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;color:#3a2a1a;font-size:.95rem}
+button.s{padding:5px 10px;font-size:.8rem}button.d{background:#e57373;color:#fff}button.w2{background:#90caf9}
+button:disabled{opacity:.6}
+.msg{min-height:1.3em;margin-top:8px;font-size:.9rem}.ok{color:#2e7d32}.er{color:#c62828}
+.row{border-top:1px solid #0002;padding:10px 0;display:flex;flex-direction:column;gap:6px}
+.row:first-child{border-top:0}
+.nm{font-weight:700}.mt{font-size:.82rem;color:var(--mut)}
+.bt{display:flex;gap:6px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.85rem}.chk input{width:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+.lays{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.lay{border:2px solid transparent;border-radius:10px;padding:3px;text-align:center;font-size:.7rem;cursor:pointer;background:#0001}.lay.on{border-color:#d4a017;background:#ffd34d55}.lay svg{width:100%;height:auto;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:.78rem;padding:6px 10px;border:1px solid #0003}
+details{margin-top:10px;border:1px solid #0002;border-radius:10px;padding:6px 10px}summary{cursor:pointer;font-weight:700;padding:4px 0}
+.chk{display:flex;align-items:center;gap:6px;margin-top:8px}.chk input{width:auto}input[type=range]{padding:0;accent-color:#d4a017}input[type=color]{padding:2px}
+</style>
+</head>
+<body><div class="w">
+<div id="lg" class="card"><h1>🔐 دخول الإدارة</h1><label>كلمة السر</label><input id="pw" type="password"><div style="margin-top:10px"><button id="lgb">دخول</button></div><div class="msg er" id="lme"></div></div>
+<div id="ad" style="display:none">
+<div class="top"><h1>🎄 إدارة لعبة زينة 2027</h1><button class="s" id="rf">⟳ تحديث</button></div>
+<div class="card"><b id="ft">➕ إضافة زوج لاعبين جديد</b>
+<div class="g"><div><label>الاسم الأول</label><input id="n1"></div><div><label>رقم هاتفه</label><input id="p1" type="tel" dir="ltr"></div>
+<div><label>الاسم الثاني</label><input id="n2"></div><div><label>رقم هاتفه</label><input id="p2" type="tel" dir="ltr"></div></div>
+<label>مين يبدأ؟</label><select id="st"><option value="1">اللاعب الأول</option><option value="2">اللاعب الثاني</option></select>
+<div class="chk" id="fc"><input type="checkbox" id="force"><span>إضافة رغم تكرار رقم موجود</span></div>
+<div style="margin-top:10px;display:flex;gap:8px"><button id="sv">إضافة</button><button class="s" id="cn" style="display:none">إلغاء التعديل</button></div>
+<div class="msg" id="fm"></div></div>
+<div class="card"><b>👥 اللاعبين المسجلين</b><div id="ls"></div></div>
+<div class="card" id="gc" style="display:none"><div class="top"><b id="gt"></b><button class="s" id="gx">✕ إغلاق</button></div>
+<div class="mt" style="margin-top:4px">الصفحة دي بتظهر للاتنين بعد ما يكملوا الشجرة. اللي يتحط هنا بيتحفظ في تبويب "الهدية" بنفس الرقم الفريد.</div>
+<label>الموجّهة إلى</label><select id="gtarget"><option value="0">الاتنين (نفس الصفحة)</option><option value="1">اللاعب الأول بس</option><option value="2">اللاعب الثاني بس</option></select>
+<div id="gf"></div>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button id="gs">💾 حفظ الهدية</button><button class="s d" id="gd">🗑 حذف الصفحة دي</button></div>
+<div class="msg" id="gm"></div></div>
+<div class="card" id="tc" style="display:none"><div class="top"><b id="tt"></b><button class="s" id="tx">✕ إغلاق</button></div>
+<div class="mt" style="margin-top:4px">التصميم ده بيظهر للاعب بعد ما يدخل برقمه. أي نص تسيبه فاضي بيرجع للنص الافتراضي.</div>
+<label>التصميم الخاص بـ</label><select id="ttarget"><option value="0">الاتنين (نفس التصميم)</option><option value="1">اللاعب الأول بس</option><option value="2">اللاعب الثاني بس</option></select>
+<div id="tf"></div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button id="ts">💾 حفظ التصميم</button><button class="s d" id="td">♻️ رجوع للافتراضي</button></div><div class="msg" id="tm"></div></div>
+</div></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbwuYhJ2bacC6-yal8OLkMiouchjRr5oVO96HyR6BA_MK4soWC_RvIOmYNi64-DRX4Ar/exec';/* رابط نفس سكربت اللعبة (Code.gs /exec) — فارغ = وضع تجريبي (كلمة السر: admin) */
+const $=id=>document.getElementById(id);
+let PW='',ROWS=[],EDIT=0,GC={code:'',rows:[]};
+const mockGift={},mockTheme={};
+let mock=[{r:2,code:1001,id1:1,id2:2,phone1:'01000000001',phone2:'01000000002',name1:'أحمد',name2:'سارة',login1:'مستعد',login2:'',count:5,starter:1,last:Date.now()-120000}];
+async function call(a,p={}){
+ if(!API){await new Promise(r=>setTimeout(r,300));if(PW!=='admin')return{ok:false,error:'كلمة السر غير صحيحة (التجريبية: admin)'};
+  const L=s=>String(s).replace(/\D/g,'').slice(-9);
+  if(a==='theme_get')return{ok:true,rows:Object.entries(mockTheme).filter(([k])=>k.startsWith(p.code+'|')).map(([k,v])=>({target:k.split('|')[1],settings:v}))};
+  if(a==='theme_delete'){delete mockTheme[p.code+'|'+(p.target||'0')];return{ok:true,msg:'رجّعنا التصميم للافتراضي'}}
+  if(a==='gift_get')return{ok:true,rows:Object.values(mockGift).filter(g=>g.id===String(p.code))};
+  if(a==='gift_delete'){delete mockGift[p.code+'|'+(p.target||'0')];return{ok:true,msg:'تم حذف صفحة الهدية'}}
+  if(a==='upload_init')return{ok:false,error:'رفع الفيديو غير متاح في النسخة التجريبية'};
+  if(a==='file_delete')return{ok:true,msg:'(تجريبي) اتحذف من درايف'};
+  if(a==='add'||a==='update'){if(!p.name1||!p.name2)return{ok:false,error:'الاسمين مطلوبين'};if(String(p.phone1).replace(/\D/g,'').length<8||String(p.phone2).replace(/\D/g,'').length<8)return{ok:false,error:'رقم الهاتف غير صحيح (8 أرقام على الأقل)'};
+   if(L(p.phone1)===L(p.phone2))return{ok:false,error:'رقم اللاعبين لازم يكون مختلف'};
+   const dup=mock.filter(x=>x.r!==Number(p.r)&&[L(p.phone1),L(p.phone2)].some(n=>n===L(x.phone1)||n===L(x.phone2))).map(x=>x.name1);
+   if(dup.length&&p.force!=='1')return{ok:false,dup:true,error:'الرقم مسجل بالفعل مع: '+dup.join('، ')+' — فعّل "إضافة رغم التكرار"'};
+   if(a==='add'){const m=Math.max(0,...mock.map(x=>Math.max(x.id1,x.id2)));mock.push({r:mock.length+2,code:1001+mock.length,id1:m+1,id2:m+2,phone1:p.phone1,phone2:p.phone2,name1:p.name1,name2:p.name2,login1:'',login2:'',count:0,starter:+p.starter,last:''});return{ok:true,msg:'تمت الإضافة'}}
+   Object.assign(mock.find(x=>x.r===Number(p.r)),{name1:p.name1,name2:p.name2,phone1:p.phone1,phone2:p.phone2,starter:+p.starter});return{ok:true,msg:'تم التعديل'}}
+  if(a==='reset'){Object.assign(mock.find(x=>x.r===Number(p.r)),{login1:'',login2:'',count:0,last:''});return{ok:true,msg:'تم تصفير اللعبة'}}
+  if(a==='delete'){mock=mock.filter(x=>x.r!==Number(p.r));mock.forEach((x,i)=>x.r=i+2);return{ok:true,msg:'تم الحذف'}}
+  return{ok:true,rows:mock.map(x=>({...x}))}}
+ return (await fetch(API+'?'+new URLSearchParams({action:'admin_'+a,pass:PW,_t:Date.now(),...p}),{cache:'no-store'})).json()}
+function busy(b,fn){return async()=>{if(b.disabled)return;const o=b.textContent;b.disabled=true;b.textContent='… ';try{await fn()}finally{b.disabled=false;b.textContent=o}}}
+$('lgb').onclick=busy($('lgb'),async()=>{PW=$('pw').value;$('lme').textContent='';const r=await call('list').catch(()=>({ok:false,error:'تعذر الاتصال'}));
+ if(!r.ok){$('lme').textContent=r.error||'خطأ';return}$('lg').style.display='none';$('ad').style.display='block';draw(r.rows)});
+$('rf').onclick=busy($('rf'),load);
+async function load(){const r=await call('list').catch(()=>null);if(r&&r.ok)draw(r.rows)}
+function mm(t,c){const m=$('fm');m.textContent=t;m.className='msg '+(c||'')}
+function draw(rows){ROWS=rows;document.querySelector('.w').appendChild($('gc'));document.querySelector('.w').appendChild($('tc'));const box=$('ls');box.innerHTML='';
+ if(!rows.length)box.innerHTML='<div class="mt" style="padding:8px">لا يوجد لاعبين بعد</div>';
+ rows.forEach(x=>{const d=document.createElement('div');d.className='row';
+  const a=document.createElement('div');a.className='nm';a.textContent=x.name1+' 🤝 '+x.name2;
+  const b=document.createElement('div');b.className='mt';
+  const when=x.last?new Date(Number(x.last)).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'—';
+  b.textContent=`🔢 ${x.code||'—'} | ${x.phone1} · ${x.phone2} | القطع: ${x.count}/27 | ${x.login1==='مستعد'?'✅':'⏳'} ${x.login2==='مستعد'?'✅':'⏳'} | البادئ: ${x.starter||1} | آخر نشاط: ${when}`;
+  const t=document.createElement('div');t.className='bt';
+  const bg=btn('🎁 الهدية','s',()=>openGift(x)),bt=btn('🎨 التصميم','s',()=>openTheme(x)),be=btn('✏️ تعديل','s',()=>edit(x)),br=btn('♻️ تصفير اللعبة','s w2',null,'reset',x),bd=btn('🗑 حذف','s d',null,'delete',x);
+  t.append(bg,bt,be,br,bd);d.append(a,b,t);d.dataset.code=x.code;box.appendChild(d)});placeGift();placeTheme()}
+function btn(txt,cls,fn,act,x){const b=document.createElement('button');b.className=cls;b.textContent=txt;
+ if(fn)b.onclick=fn;else{let armed=0;b.onclick=async()=>{if(!armed){armed=1;b.textContent='تأكيد؟ اضغط تاني';setTimeout(()=>{armed=0;b.textContent=txt},3000);return}
+  b.disabled=true;b.textContent='… ';const r=await call(act,{r:x.r}).catch(()=>({ok:false,error:'تعذر الاتصال'}));mm(r.ok?r.msg:r.error,r.ok?'ok':'er');await load()}}
+ return b}
+function edit(x){EDIT=x.r;$('n1').value=x.name1;$('p1').value=x.phone1;$('n2').value=x.name2;$('p2').value=x.phone2;$('st').value=x.starter||1;
+ $('ft').textContent='✏️ تعديل: '+x.name1+' و'+x.name2;$('sv').textContent='حفظ التعديل';$('cn').style.display='inline-block';scrollTo({top:0,behavior:'smooth'})}
+function clr(){EDIT=0;['n1','p1','n2','p2'].forEach(i=>$(i).value='');$('st').value='1';$('force').checked=false;$('ft').textContent='➕ إضافة زوج لاعبين جديد';$('sv').textContent='إضافة';$('cn').style.display='none'}
+$('cn').onclick=()=>{clr();mm('')};
+$('sv').onclick=busy($('sv'),async()=>{mm('');const p={name1:$('n1').value.trim(),phone1:$('p1').value.trim(),name2:$('n2').value.trim(),phone2:$('p2').value.trim(),starter:$('st').value,force:$('force').checked?'1':'0'};
+ if(EDIT)p.r=EDIT;const r=await call(EDIT?'update':'add',p).catch(()=>({ok:false,error:'تعذر الاتصال'}));
+ if(r.ok){mm('✅ '+r.msg,'ok');clr();await load()}else{mm('⚠️ '+r.error,'er');if(r.dup)$('fc').scrollIntoView({block:'center'})}});
+/* ===== صفحة الهدية + رفع الملفات ===== */
+async function post(a,d){
+ if(!API){await new Promise(r=>setTimeout(r,250));
+  if(a==='upload')return{ok:true,url:'data:image/jpeg;base64,'+d.data};
+  if(a==='theme_save'){mockTheme[d.code+'|'+d.target]=d.settings;return{ok:true,msg:'تم حفظ التصميم'}}
+  if(a==='gift_save'){mockGift[d.code+'|'+d.target]={...d,id:String(d.code)};return{ok:true,msg:'تم حفظ صفحة الهدية'}}}
+ return (await fetch(API,{method:'POST',body:JSON.stringify({pass:PW,action:'admin_'+a,...d})})).json()}
+const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result.split(',')[1]);f.readAsDataURL(blob)});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const inp=(ph,ty)=>{const e=el('input');e.placeholder=ph||'';if(ty)e.type=ty;return e};
+const SPEC=[['name','الاسم المعروض (مثال: ❤️ أحمد وسارة ❤️)','i'],['startDate','تاريخ بداية الحكاية','d'],['customTitle','عنوان مخصص (مثال: ✨ أجمل حكاية ✨)','i'],['photoUrl','الصورة الرئيسية','img1'],
+['message','الرسالة','t'],['memories','','L'],['finalWord','كلمة أخيرة','t'],['historyDates','','L'],['audioUrl','رابط الأغنية (mp3 أو رابط مباشر)','i'],['promiseData','الوعد','t'],['foreverData','طول عمري','t'],['lettersData','','L'],['videosData','','L']];
+const LK={memories:['📸 صور الذكريات','img'],historyDates:['📅 التواريخ المهمة','date'],lettersData:['🔤 معنى الاسم','let'],videosData:['🎬 الفيديوهات','vid']};
+let LS={memories:[],historyDates:[],lettersData:[],videosData:[]};
+const isU=s=>/^(https?:|data:)/.test(s);
+function parsePairs(s){const l=String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),o=[];for(let i=0;i<l.length;i+=2)o.push({a:l[i],b:l[i+1]||''});return o}
+function parseUC(s){const l=String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),o=[];for(let i=0;i<l.length;i++){if(isU(l[i])){const it={url:l[i],cap:''};if(i+1<l.length&&!isU(l[i+1])){it.cap=l[i+1];i++}o.push(it)}}return o}
+const serUC=a=>a.map(x=>x.cap?x.url+'\n'+x.cap:x.url).join('\n'),serP=a=>a.map(x=>x.a+'\n'+x.b).join('\n');
+function toISO(s){const m=String(s||'').match(/(\d{1,4})\D+(\d{1,2})\D+(\d{1,4})/);if(!m)return '';let y,mo=m[2],d;if(m[1].length===4){y=m[1];d=m[3]}else{y=m[3];d=m[1]}return y.padStart(4,'0')+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0')}
+function armBtn(b,label,fn){let a=0;b.onclick=async()=>{if(!a){a=1;b.textContent='تأكيد؟ اضغط تاني';setTimeout(()=>{a=0;b.textContent=label},3000);return}a=0;b.textContent=label;b.disabled=true;try{await fn()}catch(e){gmsg('⚠️ '+(e.message||'فشل'),'er')}b.disabled=false}}
+async function spin(b,fn){b.disabled=true;const o=b.textContent;b.textContent=o+' ⏳';gmsg('');try{await fn()}catch(e){gmsg('⚠️ '+(e.message||'فشل'),'er')}b.textContent=o;b.disabled=false}
+function gmsg(t,c){const m=(typeof TC==='object'&&TC.open)?$('tm'):$('gm');m.textContent=t;m.className='msg '+(c||'')}
+async function fileDel(u){if(!u)return;const r=await call('file_delete',{url:u}).catch(()=>null);if(r&&r.msg)gmsg('ℹ️ '+r.msg)}
+async function imgUpload(file){
+ const bmp=await createImageBitmap(file).catch(()=>{throw new Error('صيغة الصورة مش مدعومة (جرّب JPG أو PNG)')});
+ const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+ c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.82).split(',')[1];
+ const r=await post('upload',{name:file.name.replace(/\.\w+$/,'')+'.jpg',mime:'image/jpeg',data});if(!r.ok)throw new Error(r.error||'فشل الرفع');return r.url}
+async function vidUpload(file,prog,audio){
+ if(file.size>60*1024*1024)throw new Error('الفيديو أكبر من 60MB');
+ const i=await call('upload_init',{name:file.name,mime:file.type||'video/mp4',size:file.size});if(!i.ok)throw new Error(i.error||'تعذر بدء الرفع');
+ const CH=1572864;let id=null;
+ for(let s=0;s<file.size;s+=CH){const data=await b64(file.slice(s,Math.min(file.size,s+CH)));
+  const r=await post('upload_chunk',{session:i.session,mime:file.type||'video/mp4',start:s,total:file.size,data});if(!r.ok)throw new Error(r.error||'فشل رفع جزء');
+  prog(Math.round(Math.min(file.size,s+CH)/file.size*100));if(r.done)id=r.id}
+ if(!id)throw new Error('الرفع ما اكتملش');const d=await call('upload_done',{id});if(!d.ok)throw new Error(d.error||'فشل التفعيل');if(audio){const m=/\/d\/([^\/?#]+)/.exec(d.url);return 'https://drive.google.com/uc?export=download&id='+(m?m[1]:id)}return d.url}
+function buildList(k){const w=el('div');w.style.cssText='margin-top:14px;border-top:1px dashed #d4a017;padding-top:10px';w.appendChild(el('b','',LK[k][0]));
+ const f=el('div');f.style.cssText='display:flex;flex-direction:column;gap:6px;margin-top:8px';const kind=LK[k][1];
+ const rowf=()=>{const r=el('div');r.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';return r};
+ if(kind==='img'){let fo=null;const fi=inp('','file');fi.accept='image/*';fi.style.display='none';const pk=el('button','s','📷 اختر صورة'),nm=el('span','mt'),cap=inp('وصف الصورة (اختياري)'),add=el('button','s','➕ إضافة الصورة');
+  pk.onclick=()=>fi.click();fi.onchange=()=>{fo=fi.files[0]||null;nm.textContent=fo?fo.name:''};
+  add.onclick=()=>spin(add,async()=>{if(!fo)throw new Error('اختار صورة الأول');const url=await imgUpload(fo);LS[k].push({url,cap:cap.value.trim()});fo=null;fi.value='';nm.textContent='';cap.value='';drawList(k);await autoSave()});
+  const r=rowf();r.append(pk,fi,nm);f.append(r,cap,add)}
+ else if(kind==='date'){const d=inp('','date'),t=inp('الحدث (مثال: أول لقاء جمعنا)'),add=el('button','s','➕ إضافة التاريخ');
+  add.onclick=()=>spin(add,async()=>{if(!d.value||!t.value.trim())throw new Error('اختار التاريخ واكتب الحدث');LS[k].push({a:d.value.replace(/-/g,'/'),b:t.value.trim()});d.value='';t.value='';drawList(k);await autoSave()});f.append(d,t,add)}
+ else if(kind==='let'){const l=inp('الحرف');l.maxLength=2;const m=inp('معناه (مثال: أحلى حاجة حصلتلي)'),add=el('button','s','➕ إضافة الحرف');
+  add.onclick=()=>spin(add,async()=>{if(!l.value.trim()||!m.value.trim())throw new Error('اكتب الحرف ومعناه');LS[k].push({a:l.value.trim(),b:m.value.trim()});l.value='';m.value='';drawList(k);await autoSave()});f.append(l,m,add)}
+ else{const u=inp('الصق رابط الفيديو (Drive / YouTube / mp4)'),fi=inp('','file');fi.accept='video/*';fi.style.display='none';const pk=el('button','s','🎬 أو ارفع فيديو'),pr=el('span','mt'),cap=inp('وصف الفيديو (اختياري)'),add=el('button','s','➕ إضافة الفيديو');
+  pk.onclick=()=>fi.click();
+  fi.onchange=async()=>{const fl=fi.files[0];fi.value='';if(!fl)return;pk.disabled=true;try{pr.textContent='⏳ جاري الرفع 0%';u.value=await vidUpload(fl,p=>pr.textContent='⏳ جاري الرفع '+p+'%');pr.textContent='✅ تم الرفع — أضف وصف واضغط إضافة'}catch(x){pr.textContent='⚠️ '+x.message+' — ارفعه على درايف يدويًا والصق الرابط'}pk.disabled=false};
+  add.onclick=()=>spin(add,async()=>{const url=u.value.trim();if(!isU(url))throw new Error('الصق رابط صحيح أو ارفع فيديو');LS[k].push({url,cap:cap.value.trim()});u.value='';cap.value='';pr.textContent='';drawList(k);await autoSave()});
+  const r=rowf();r.append(pk,fi,pr);f.append(u,r,cap,add)}
+ const ls=el('div');ls.id='L_'+k;ls.style.marginTop='8px';w.append(f,ls);return w}
+function drawList(k){const box=$('L_'+k);if(!box)return;box.innerHTML='';const kind=LK[k][1];
+ if(!LS[k].length){box.appendChild(el('div','mt','لسه مفيش عناصر'));return}
+ LS[k].forEach((x,i)=>{const row=el('div');row.style.cssText='display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #0001';let ic;
+  if(kind==='img'){ic=el('img');ic.src=x.url;ic.style.cssText='width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #d4a017;flex:none'}
+  else{ic=el('div','',kind==='date'?'📅':kind==='let'?x.a:'🎬');ic.style.cssText='width:56px;height:56px;border-radius:50%;background:#ffd34d;color:#3a2a1a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;flex:none'}
+  const tx=el('div');tx.style.cssText='flex:1;min-width:0;font-size:.9rem;word-break:break-word';
+  tx.textContent=kind==='date'?x.a+' — '+x.b:kind==='let'?x.b:(x.cap||(kind==='img'?'(بدون وصف)':x.url));
+  const rm=el('button','s d','🗑');armBtn(rm,'🗑',async()=>{LS[k].splice(i,1);if(x.url)await fileDel(x.url);drawList(k);await autoSave()});
+  row.append(ic,tx,rm);box.appendChild(row)})}
+function buildGF(){const box=$('gf');box.innerHTML='';
+ SPEC.forEach(([k,lb,ty])=>{
+  if(ty==='L'){box.appendChild(buildList(k));return}
+  box.appendChild(el('label','',lb));
+  if(ty==='t'){const ta=el('textarea');ta.id='g_'+k;ta.rows=4;ta.style.cssText='width:100%;padding:10px;border-radius:10px;border:1.5px solid #d4a017;font-size:1rem;background:#fff;color:#222;font-family:inherit';box.appendChild(ta);return}
+  const e=inp(ty==='img1'?'رابط الصورة (أو ارفع صورة)':'',ty==='d'?'date':'');e.id='g_'+k;box.appendChild(e);
+  if(ty==='img1'){const w=el('div');w.style.cssText='margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+   const pv=el('img');pv.id='pv_'+k;pv.style.cssText='width:56px;height:56px;border-radius:50%;object-fit:cover;display:none;border:2px solid #d4a017';
+   const b=el('button','s','📷 رفع صورة'),f=inp('','file');f.accept='image/*';f.style.display='none';const rm=el('button','s d','🗑 حذف'),st=el('span','mt');
+   const sync=()=>{const v=e.value.trim();pv.src=v;pv.style.display=v?'block':'none';rm.style.display=v?'inline-block':'none'};e.oninput=sync;e._sync=sync;b.onclick=()=>f.click();
+   f.onchange=async()=>{const fl=f.files[0];f.value='';if(!fl)return;b.disabled=true;st.textContent='⏳ جاري الرفع…';try{e.value=await imgUpload(fl);sync();st.textContent='✅ تم الرفع';await autoSave()}catch(x){st.textContent='⚠️ '+x.message}b.disabled=false};
+   armBtn(rm,'🗑 حذف',async()=>{const u=e.value;e.value='';sync();await fileDel(u);await autoSave()});w.append(pv,b,rm,f,st);box.appendChild(w)}})}
+function collect(){const d={code:GC.code,target:$('gtarget').value};
+ ['name','customTitle','message','finalWord','audioUrl','promiseData','foreverData','photoUrl'].forEach(k=>d[k]=$('g_'+k).value);
+ d.startDate=$('g_startDate').value.replace(/-/g,'/');d.memories=serUC(LS.memories);d.videosData=serUC(LS.videosData);d.historyDates=serP(LS.historyDates);d.lettersData=serP(LS.lettersData);return d}
+async function autoSave(){const r=await post('gift_save',collect()).catch(()=>({ok:false,error:'تعذر الاتصال'}));gmsg(r.ok?'✅ تم الحفظ':'⚠️ '+r.error,r.ok?'ok':'er');
+ if(r.ok){const g=await call('gift_get',{code:GC.code}).catch(()=>null);if(g&&g.ok)GC.rows=g.rows}return r}
+function fillGift(){const t=$('gtarget').value,row=GC.rows.find(g=>String(g.target||'0')===t)||{};
+ ['name','customTitle','message','finalWord','audioUrl','promiseData','foreverData','photoUrl'].forEach(k=>$('g_'+k).value=row[k]||'');$('g_startDate').value=toISO(row.startDate);$('g_photoUrl')._sync();
+ LS.memories=parseUC(row.memories);LS.videosData=parseUC(row.videosData);LS.historyDates=parsePairs(row.historyDates);LS.lettersData=parsePairs(row.lettersData);
+ Object.keys(LS).forEach(drawList);gmsg(row.id?'':'ℹ️ لسه مفيش صفحة للاختيار ده — املا البيانات واضغط حفظ')}
+function placeGift(){const gc=$('gc'),row=[...document.querySelectorAll('#ls .row')].find(r=>r.dataset.code===String(GC.code));
+ if(GC.open&&row){row.after(gc);gc.style.display='block';gc.style.cssText+=';border:2px solid #d4a017;margin:8px 0 4px'}else{document.querySelector('.w').appendChild(gc);gc.style.display='none'}}
+async function openGift(x){TC.open=false;if(typeof placeTheme==='function')placeTheme();GC.code=String(x.code);GC.open=true;$('gt').textContent=`🎁 الهدية — ${x.name1} و${x.name2} (رقم ${x.code})`;
+ if(!$('gf').children.length)buildGF();const r=await call('gift_get',{code:x.code}).catch(()=>null);GC.rows=r&&r.ok?r.rows:[];$('gtarget').value='0';fillGift();placeGift();
+ const row=[...document.querySelectorAll('#ls .row')].find(r=>r.dataset.code===String(x.code));if(row)row.scrollIntoView({behavior:'smooth',block:'start'})}
+$('gtarget').onchange=fillGift;$('gx').onclick=()=>{GC.open=false;placeGift()};
+$('gs').onclick=busy($('gs'),autoSave);
+(()=>{const b=$('gd');let armed=0;b.onclick=async()=>{if(!armed){armed=1;b.textContent='تأكيد؟ اضغط تاني';setTimeout(()=>{armed=0;b.textContent='🗑 حذف الصفحة دي'},3000);return}
+ armed=0;b.textContent='🗑 حذف الصفحة دي';const r=await call('gift_delete',{code:GC.code,target:$('gtarget').value}).catch(()=>({ok:false,error:'تعذر الاتصال'}));
+ gmsg(r.ok?'✅ '+r.msg:'⚠️ '+r.error,r.ok?'ok':'er');const g=await call('gift_get',{code:GC.code}).catch(()=>null);if(g&&g.ok){GC.rows=g.rows;if(r.ok)fillGift()}}})();
+/* ===== تصميم صفحة اللعبة ===== */
+const PAL=[['كلاسيك ليلي','#0b1d4a','#143a7a','#ffd34d','#d4a017','#ffffff','#fff8e7','#3a2a1a'],['وردي رومانسي','#3a0d2e','#7a1f5a','#ff9ecb','#ff5fa8','#ffffff','#fff0f7','#5a1038'],['ذهبي فاخر','#1a1205','#4a3410','#ffd166','#c9a227','#fff6d9','#fff6e0','#3a2a05'],['غابة','#0f3d2e','#1d7a55','#ffe27a','#c9a227','#ffffff','#f1fff6','#0f3d2e'],['جليدي','#0a2a4a','#2a7ab0','#bfe8ff','#6bb6e6','#ffffff','#eef8ff','#0a2a4a'],['بنفسجي','#1e1245','#5b2e91','#e0b3ff','#b266ff','#ffffff','#f6edff','#2e1060'],['نهاري فاتح','#fdeff2','#ffd9e0','#e85a7a','#c2385a','#4a1f2a','#ffffff','#4a1f2a']];
+const CKEYS=['bg1','bg2','acc','acc2','tx','card','ink'],CLAB={bg1:'خلفية (أعلى)',bg2:'خلفية (أسفل)',acc:'لون الأزرار',acc2:'لون الإطار',tx:'لون الكتابة',card:'لون البطاقات',ink:'كتابة البطاقات'};
+const palCols=p=>Object.fromEntries(CKEYS.map((k,i)=>[k,p[i+1]]));
+const LAYN=[['classic','كلاسيك'],['card','بطاقة'],['arch','قوس'],['minimal','بسيط'],['romantic','رومانسي']];
+const TKEYS=[['🔐 شاشة الدخول',[['appTitle','عنوان الشاشة','أهلاً بيك في زينة 2027'],['phonePh','نص خانة الرقم','رقم الهاتف'],['btnLogin','زر الدخول','تسجيل الدخول'],['errNoPhone','رسالة: الرقم غير مسجل','الرقم غير مسجل'],['chooseTitle','عنوان اختيار اللعبة','رقمك مسجل في أكتر من لعبة — اختار لعبتك:'],['chooseItem','زر اللعبة ({n} = الرقم)','🎮 لعبة {n}'],['withName','مع ({name})','مع {name}'],['partnerUnknown','الطرف التاني لسه ما دخلش','لاعب لم يستعد بعد']]],
+['🙋 الاستعداد',[['hello','الترحيب ({name})','أهلاً {name} 👋'],['bothReady','لما الاتنين يستعدوا','🎄 الاتنين مستعدين!'],['ready','زر مستعد','مستعد ✅'],['readyWait','بعد الضغط على مستعد','تم ✅ في انتظار الطرف التاني…'],['stReady','حالة: مستعد',' — مستعد'],['stNot','حالة: لسه',' — لسه'],['partnerNotReady','الطرف التاني لسه','فيه لاعب لم يستعد بعد'],['logout','زر الخروج','تسجيل خروج']]],
+['⏳ شاشة التحميل',[['loadTitle','العنوان','🎁 جاري تجهيز شجرة 2027…'],['loadScatter','نص بعثرة الزينة','🎲 بنبعثر الزينة… ويلا نبدأ التحدي']]],
+['🎄 اللعب',[['gameTitle','عنوان فوق الشجرة (اختياري)',''],['counterNote','ملحوظة العداد ({end} = الرقم النهائي)','← {end}'],['turnMine','دورك','🎯 دورك! اسحب قطعة لمكانها'],['turnOther','دور التاني ({name})','⏳ دور {name} — ساعده بتلميح'],['hintOff','زر التلميح','💡 تلميح للطرف التاني'],['hintOn','إيقاف التلميح','🔕 إيقاف التلميح'],['hintAsked','لما يطلب مساعدة','🆘 طلب مساعدة! اديله تلميح'],['helpBtn','زر طلب المساعدة','🆘 طلب مساعدة'],['helpAsked','بعد طلب المساعدة','⏳ تم طلب المساعدة'],['helpOn','لما التلميح يتفعل','💡 اتفعّل لك تلميح'],['refreshTip','زر تغيير الزينة (تلميح)','تغيير الزينة (مرة واحدة في الدور)']]],
+['💬 رسائل صغيرة',[['toastLogin','عند الدخول','🔑 تسجيل الدخول'],['toastReady','عند الاستعداد','✅ تسجيل الدخول — مستعد'],['toastLogout','عند الخروج','👋 تسجيل الخروج'],['toastHintSent','إرسال تلميح','💡 المساعدة: تم إرسال التلميح'],['toastHintOff','إيقاف التلميح','💡 المساعدة: تم الإيقاف'],['toastHelp','طلب المساعدة','🆘 المساعدة: تم الطلب'],['toastRefresh','تغيير الزينة','🔄 تم تغيير الزينة'],['chatPh','خانة الدردشة','اكتب رسالة…']]],
+['🎁 الهدية',[['giftReady','قبل الانفجار','🎁 الهدية جاهزة…'],['giftWait','أثناء الاهتزاز','🎁 فيه حاجة جواه…'],['giftBoom','عند الانفجار','🎉'],['winText','لو مفيش صفحة هدية','🎉 2027 — كل سنة وانتم طيبين! 🎉']]]];
+let TC={code:'',open:false},TS={},TR=[];
+const defTS=()=>({layout:'classic',colors:palCols(PAL[0]),fx:'snow',fxDensity:55,counterStart:2000,texts:{},music:{url:'',vol:.5,on:true,loop:true}});
+function thumb(l,c){const tri=(x,y,w,h)=>`<polygon points="${x+w/2},${y} ${x},${y+h} ${x+w},${y+h}" fill="#2f9b4a"/>`;
+ const cr=`<circle cx="26" cy="107" r="5" fill="${c.acc}"/><circle cx="45" cy="107" r="5" fill="${c.acc2}"/><circle cx="64" cy="107" r="5" fill="${c.acc}"/>`;let b;
+ if(l==='classic')b=`<rect x="8" y="6" width="74" height="9" rx="3" fill="${c.acc}" opacity=".4"/><rect x="8" y="20" width="74" height="72" rx="3" fill="#0004"/>${tri(22,26,46,60)}<rect x="8" y="98" width="74" height="18" rx="4" fill="${c.card}"/>${cr}`;
+ else if(l==='card')b=`<rect x="22" y="6" width="46" height="11" rx="5.5" fill="${c.card}"/><rect x="10" y="22" width="70" height="70" rx="12" fill="#0004" stroke="${c.acc}" stroke-width="2.5"/>${tri(24,28,42,58)}<rect x="8" y="98" width="74" height="18" rx="9" fill="${c.card}"/>${cr}`;
+ else if(l==='arch')b=`<rect x="22" y="6" width="46" height="9" rx="3" fill="${c.acc}" opacity=".4"/><path d="M12 92V50Q12 18 45 18Q78 18 78 50V92Z" fill="#0004" stroke="${c.acc}" stroke-width="2.5"/>${tri(25,30,40,56)}<circle cx="24" cy="108" r="8" fill="${c.card}"/><circle cx="45" cy="108" r="8" fill="${c.card}"/><circle cx="66" cy="108" r="8" fill="${c.card}"/>`;
+ else if(l==='minimal')b=`<rect x="8" y="6" width="14" height="6" rx="2" fill="${c.tx}" opacity=".6"/><rect x="68" y="6" width="14" height="6" rx="2" fill="${c.tx}" opacity=".6"/><rect x="4" y="18" width="82" height="76" fill="#0004"/>${tri(20,24,50,64)}<line x1="6" y1="98" x2="84" y2="98" stroke="${c.tx}" opacity=".4"/>${cr}`;
+ else b=`<rect x="20" y="5" width="50" height="6" rx="3" fill="${c.acc}"/><rect x="30" y="13" width="30" height="7" rx="3" fill="${c.tx}" opacity=".6"/><rect x="10" y="24" width="70" height="68" rx="14" fill="#0004" stroke="${c.acc}" stroke-width="3"/><text x="13" y="38" font-size="9">💖</text><text x="68" y="38" font-size="9">💖</text>${tri(24,30,42,56)}<rect x="8" y="98" width="74" height="18" rx="6" fill="${c.card}" stroke="${c.acc2}" stroke-dasharray="3 2"/>${cr}`;
+ return `<svg viewBox="0 0 90 130"><defs><linearGradient id="g${l}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.bg1}"/><stop offset="1" stop-color="${c.bg2}"/></linearGradient></defs><rect width="90" height="130" rx="8" fill="url(#g${l})"/>${b}</svg>`}
+function drawLay(){const box=$('t_lay');if(!box)return;box.innerHTML='';LAYN.forEach(([k,n])=>{const d=el('div','lay'+(TS.layout===k?' on':''));d.innerHTML=thumb(k,TS.colors)+'<div>'+n+'</div>';d.onclick=()=>{TS.layout=k;drawLay()};box.appendChild(d)})}
+function syncCols(){CKEYS.forEach(k=>{const i=$('c_'+k);if(i)i.value=TS.colors[k]})}
+function buildTE(){const b=$('tf');b.innerHTML='';
+ b.append(el('label','','طريقة العرض (اختار واحدة)'));const L=el('div','lays');L.id='t_lay';b.append(L);
+ b.append(el('label','','ألوان جاهزة'));const ch=el('div','chips');PAL.forEach(p=>{const c=el('button','chip',p[0]);c.style.background=`linear-gradient(90deg,${p[1]},${p[2]})`;c.style.color=p[3];c.onclick=()=>{TS.colors=palCols(p);syncCols();drawLay()};ch.appendChild(c)});b.append(ch);
+ b.append(el('label','','تخصيص الألوان'));const cg=el('div','g');CKEYS.forEach(k=>{const w=el('div');w.append(el('label','',CLAB[k]));const i=inp('','color');i.id='c_'+k;i.style.height='38px';i.oninput=()=>{TS.colors[k]=i.value;drawLay()};w.append(i);cg.append(w)});b.append(cg);
+ const fx=el('select');fx.id='t_fx';[['snow','ثلج'],['hearts','قلوب'],['stars','نجوم'],['none','بدون']].forEach(([v,n])=>{const o=el('option','',n);o.value=v;fx.append(o)});
+ const dn=inp('','range');dn.id='t_dn';dn.min=0;dn.max=120;const cs=inp('','number');cs.id='t_cs';
+ const g2=el('div','g');[['الجسيمات في الخلفية',fx],['كثافتها',dn],['رقم العداد المبدئي (بيكمّل +27)',cs]].forEach(([l,e])=>{const w=el('div');w.append(el('label','',l),e);g2.append(w)});b.append(g2);
+ const mw=el('div');mw.style.cssText='margin-top:14px;border-top:1px dashed #d4a017;padding-top:10px';mw.append(el('b','','🎵 موسيقى الشجرة (المقدمة)'));
+ const mu=inp('رابط الموسيقى (mp3) أو ارفع ملف صوت');mu.id='m_url';mu.style.marginTop='6px';
+ const row=el('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px';
+ const up=el('button','s','🎵 رفع ملف صوت'),fi=inp('','file');fi.accept='audio/*';fi.style.display='none';const pv=el('button','s w2','▶ تجربة'),rm=el('button','s d','🗑 حذف'),st=el('span','mt');
+ up.onclick=()=>fi.click();
+ fi.onchange=async()=>{const fl=fi.files[0];fi.value='';if(!fl)return;up.disabled=true;try{st.textContent='⏳ جاري الرفع 0%';mu.value=await vidUpload(fl,p=>st.textContent='⏳ جاري الرفع '+p+'%',true);st.textContent='✅ تم الرفع — اضغط حفظ التصميم'}catch(x){st.textContent='⚠️ '+x.message+' — ارفعه على درايف والصق رابط مباشر'}up.disabled=false};
+ let au=null;pv.onclick=()=>{if(au){au.pause();au=null;pv.textContent='▶ تجربة';return}if(!mu.value.trim())return;au=new Audio(mu.value.trim());au.volume=$('m_vol').value/100;au.play().catch(()=>{st.textContent='⚠️ تعذر التشغيل'});pv.textContent='⏹ إيقاف'};
+ armBtn(rm,'🗑 حذف',async()=>{const u=mu.value;mu.value='';await fileDel(u);if(au){au.pause();au=null}pv.textContent='▶ تجربة'});
+ row.append(up,fi,pv,rm,st);
+ const vol=inp('','range');vol.id='m_vol';vol.min=0;vol.max=100;const o1=inp('','checkbox'),o2=inp('','checkbox');o1.id='m_on';o2.id='m_loop';
+ const g3=el('div','g');const w1=el('div');w1.append(el('label','','مستوى الصوت'),vol);const w2=el('div');const l1=el('label','chk');l1.append(o1,' تشغيل الموسيقى');const l2=el('label','chk');l2.append(o2,' تكرار');w2.append(l1,l2);g3.append(w1,w2);
+ mw.append(mu,row,g3);b.append(mw);
+ TKEYS.forEach(([gn,items])=>{const d=el('details');d.append(el('summary','',gn));items.forEach(([k,lb,df])=>{d.append(el('label','',lb));const i=inp(df||'(فاضي = بدون)');i.className='ti';i.dataset.k=k;d.append(i)});b.append(d)})}
+function fillTE(s){TS=Object.assign(defTS(),s||{});TS.colors=Object.assign(palCols(PAL[0]),TS.colors||{});TS.music=Object.assign(defTS().music,TS.music||{});TS.texts=TS.texts||{};
+ $('t_fx').value=TS.fx;$('t_dn').value=TS.fxDensity;$('t_cs').value=TS.counterStart;$('m_url').value=TS.music.url||'';$('m_vol').value=Math.round((Number(TS.music.vol)||.5)*100);$('m_on').checked=TS.music.on!==false;$('m_loop').checked=TS.music.loop!==false;
+ document.querySelectorAll('#tf .ti').forEach(i=>i.value=TS.texts[i.dataset.k]||'');syncCols();drawLay()}
+function collectTE(){const tx={};document.querySelectorAll('#tf .ti').forEach(i=>{if(i.value.trim())tx[i.dataset.k]=i.value.trim()});
+ return{layout:TS.layout,colors:{...TS.colors},fx:$('t_fx').value,fxDensity:Number($('t_dn').value),counterStart:Number($('t_cs').value)||2000,texts:tx,music:{url:$('m_url').value.trim(),vol:$('m_vol').value/100,on:$('m_on').checked,loop:$('m_loop').checked}}}
+function tfill(){const r=TR.find(t=>String(t.target)===$('ttarget').value);fillTE(r?r.settings:null);gmsg(r?'':'ℹ️ مفيش تصميم مخصص للاختيار ده — بيستخدم الافتراضي لحد ما تحفظ')}
+function placeTheme(){const tc=$('tc'),row=[...document.querySelectorAll('#ls .row')].find(r=>r.dataset.code===String(TC.code));
+ if(TC.open&&row){row.after(tc);tc.style.display='block';tc.style.cssText+=';border:2px solid #d4a017;margin:8px 0 4px'}else{document.querySelector('.w').appendChild(tc);tc.style.display='none'}}
+async function openTheme(x){TC.code=String(x.code);TC.open=true;GC.open=false;placeGift();$('tt').textContent=`🎨 التصميم — ${x.name1} و${x.name2} (رقم ${x.code})`;
+ if(!$('tf').children.length)buildTE();const r=await call('theme_get',{code:x.code}).catch(()=>null);TR=r&&r.ok?r.rows:[];$('ttarget').value='0';tfill();placeTheme();
+ const row=[...document.querySelectorAll('#ls .row')].find(r=>r.dataset.code===String(x.code));if(row)row.scrollIntoView({behavior:'smooth',block:'start'})}
+$('ttarget').onchange=tfill;$('tx').onclick=()=>{TC.open=false;placeTheme()};
+$('ts').onclick=busy($('ts'),async()=>{const r=await post('theme_save',{code:TC.code,target:$('ttarget').value,settings:collectTE()}).catch(()=>({ok:false,error:'تعذر الاتصال'}));
+ gmsg(r.ok?'✅ '+r.msg:'⚠️ '+r.error,r.ok?'ok':'er');if(r.ok){const g=await call('theme_get',{code:TC.code}).catch(()=>null);if(g&&g.ok)TR=g.rows}});
+(()=>{const b=$('td');let armed=0;b.onclick=async()=>{if(!armed){armed=1;b.textContent='تأكيد؟ اضغط تاني';setTimeout(()=>{armed=0;b.textContent='♻️ رجوع للافتراضي'},3000);return}
+ armed=0;b.textContent='♻️ رجوع للافتراضي';const r=await call('theme_delete',{code:TC.code,target:$('ttarget').value}).catch(()=>({ok:false,error:'تعذر الاتصال'}));
+ const g=await call('theme_get',{code:TC.code}).catch(()=>null);if(g&&g.ok)TR=g.rows;tfill();gmsg(r.ok?'✅ '+r.msg:'⚠️ '+r.error,r.ok?'ok':'er')}})();
+
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('lgb').click()};
+</script></body></html>
